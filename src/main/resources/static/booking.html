@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book a Room</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header>
+    <h1>Book your Stay</h1>
+</header>
+<form id="bookingForm">
+    <input type="text" id="customerName" placeholder="Customer Name" required />
+    <input type="date" id="checkIn" required/>
+    <input type="date" id="checkOut" required/>
+    <input type="number" id="roomId" placeholder="Room ID" required/>
+    <input type="number" id="customerId" placeholder="CustomerID" required/>
+    <input type="number" id="totalPrice" placeholder="Total Price" required/>
+    <button type="submit">Confirm Booking</button>
+</form>
+<script>
+    const BASE_URL="http://localhost:8080/api";
+    document.getElementById('bookingForm').addEventListener('submit',async(e)=>{
+    e.prrventDefault();
+    const reservation={
+    customerName:document.getElementById('customerName').value,
+    checkIn:document.getElementById('checkIn').value,
+    checkout:document.getElementById('checkOut').value,
+    totalPrice:document.getElementById('totalPrice').value,
+    room:{ id:document.getElementById('roomId').value},
+    customer:{id:document.getElementById('customerId').value }
+    };
+    const res=await fetch(`${BASE_URL}/reservations`,{
+    method:'POST',
+    headers:{ 'Content-Type':'application/json'},
+    body:JSON.stringify(reservation)
+});
+    if(res.ok){
+    alert("Booking Confrimed!");
+    window.location.href="payment.html";
+    }
+    else{
+    alert("Booking faile!");
+    }
+    });
+</script>
+
+</body>
+</html>

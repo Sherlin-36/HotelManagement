@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Booking System</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+    <h1>Hotel Room Booking</h1>
+</header>
+<section>
+    <h2>Available Hotels</h2>
+    <div id="hotels"></div>
+</section>
+<section>
+    <h2> Available Rooms</h2>
+    <div id="rooms"></div>
+</section>
+
+    <button onclick="window.location.href='booking.html'">Book a Room</button>
+    <script>
+        const BASE_URL="http://localhost:8080/api";
+        async function loadHotels(){
+        const res=await fetch(`${BASE_URL}/hotels`);
+        const hotels=await res.json();
+        const container=document.getElementById('hotels');
+        container.innerHTML=hotels.map(h=>
+        <div class="card">
+        <h3>${h.name}</h3>
+        <p>${h.location}</p>
+        </div>
+        `).join('');
+        }
+        async function loadRooms(){
+        const res=await fetch(`${BASE_URL}/rooms`);
+        const rooms=await res.json();
+        const container=document.getElementById('rooms');
+        container.innerHTML=rooms.map(r=>
+        <div class="card">
+        <h3>Room ${r.number}</h3>
+        <p>Type:${r.type}</p>
+        <p>${r.pricePerNight}/night</p>
+        </div>
+        `).join('');
+        }
+        loadHotels();
+        loadHotels();
+
+    </script>
+
+
+</body>
+</html>
